@@ -1,0 +1,526 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+  :root {
+    --amicci-turquesa: #0FC2C0;
+    --amicci-turquesa-escuro: #016071;
+    --amicci-turquesa-preto: #002831;
+    --amicci-magenta: #9B237F;
+    --amicci-turquesa-chumbo: #304545;
+    --amicci-turquesa-claro: #EAF9F8;
+    --amicci-cinza-claro: #F2F6F5;
+    --amicci-cinza-fundo: #F8FAFA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', sans-serif; }
+
+  .page-wrapper {
+    font-family: 'Roboto', sans-serif;
+    background: #fff;
+    color: #1a1a1a;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--amicci-turquesa-preto);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 64px;
+    position: relative;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo-symbol {
+    width: 32px;
+    height: 32px;
+    background: var(--amicci-turquesa);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--amicci-turquesa-preto);
+    font-family: 'Roboto', sans-serif;
+  }
+  .nav-logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: #fff; }
+  .nav-link.active {
+    color: var(--amicci-turquesa);
+    font-weight: 500;
+    position: relative;
+  }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background: var(--amicci-turquesa);
+    border-radius: 2px 2px 0 0;
+  }
+  .nav-cta {
+    background: var(--amicci-turquesa);
+    color: var(--amicci-turquesa-preto);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* HERO DA ABA */
+  .section-hero {
+    background: linear-gradient(135deg, var(--amicci-turquesa-preto) 0%, var(--amicci-turquesa-escuro) 100%);
+    padding: 64px 32px 56px;
+    text-align: center;
+  }
+  .section-hero-eyebrow {
+    display: inline-block;
+    background: rgba(15,194,192,0.18);
+    color: var(--amicci-turquesa);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .section-hero h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .section-hero h1 span {
+    color: var(--amicci-turquesa);
+  }
+  .section-hero p {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  /* FILTROS */
+  .filter-bar {
+    background: #fff;
+    border-bottom: 1px solid #e8efee;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .filter-btn {
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--amicci-turquesa-chumbo);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { color: var(--amicci-turquesa-escuro); }
+  .filter-btn.active {
+    color: var(--amicci-turquesa-escuro);
+    border-bottom-color: var(--amicci-turquesa);
+    font-weight: 700;
+  }
+
+  /* GRID */
+  .solutions-grid {
+    background: var(--amicci-cinza-fundo);
+    padding: 48px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .sol-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2eded;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .sol-card:hover {
+    box-shadow: 0 8px 28px rgba(1,96,113,0.12);
+    transform: translateY(-2px);
+  }
+  .sol-card-header {
+    padding: 24px 24px 20px;
+    border-bottom: 1px solid #eef4f4;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .sol-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+  .sol-icon.teal { background: var(--amicci-turquesa-claro); color: var(--amicci-turquesa-escuro); }
+  .sol-icon.magenta { background: #f9f0f7; color: var(--amicci-magenta); }
+  .sol-icon.dark { background: rgba(1,96,113,0.1); color: var(--amicci-turquesa-escuro); }
+
+  .sol-card-title-block { flex: 1; }
+  .sol-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .sol-tag.varejo { background: var(--amicci-turquesa-claro); color: var(--amicci-turquesa-escuro); }
+  .sol-tag.industria { background: #f9f0f7; color: var(--amicci-magenta); }
+  .sol-tag.ambos {
+    background: linear-gradient(90deg, var(--amicci-turquesa-claro) 0%, #f9f0f7 100%);
+    color: var(--amicci-turquesa-escuro);
+  }
+
+  .sol-card-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--amicci-turquesa-escuro);
+    line-height: 1.3;
+  }
+  .sol-card-body {
+    padding: 20px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sol-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--amicci-turquesa-chumbo);
+    font-weight: 400;
+  }
+  .sol-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sol-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #304545;
+  }
+  .sol-benefit-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amicci-turquesa);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .sol-card-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #eef4f4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amicci-turquesa-escuro);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sol-cta i { font-size: 16px; }
+
+  /* DESTAQUE CARD (credito) */
+  .sol-card.featured {
+    border-color: var(--amicci-magenta);
+    border-width: 1.5px;
+  }
+  .sol-card.featured .sol-card-footer {
+    background: #fdf7fc;
+  }
+
+  /* BANNER BOTTOM */
+  .bottom-banner {
+    background: var(--amicci-turquesa-escuro);
+    padding: 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .bottom-banner-text h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .bottom-banner-text h2 span { color: var(--amicci-turquesa); }
+  .bottom-banner-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    max-width: 420px;
+  }
+  .bottom-banner-btn {
+    background: var(--amicci-turquesa);
+    color: var(--amicci-turquesa-preto);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--amicci-turquesa-claro);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--amicci-turquesa-chumbo);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-logo-sym {
+    width: 22px;
+    height: 22px;
+    background: var(--amicci-turquesa);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--amicci-turquesa-preto);
+  }
+</style>
+
+<div class="page-wrapper">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-symbol">a</div>
+      <span class="nav-logo-text">amicci</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-link">Plataforma</span>
+      <span class="nav-link">Por que Amicci</span>
+      <span class="nav-link active">Nossas Soluções</span>
+      <span class="nav-link">Cases</span>
+      <span class="nav-link">Blog</span>
+      <span class="nav-link">Sobre</span>
+    </div>
+    <span class="nav-cta">Agendar uma demo</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="section-hero">
+    <div class="section-hero-eyebrow">Nossas Soluções</div>
+    <h1>Tudo que você precisa para <span>marcas próprias fortes</span></h1>
+    <p>Da concepção ao lançamento, da indústria ao varejo. A Amicci impulsiona cada etapa da jornada de private label com tecnologia, rede qualificada e expertise humana.</p>
+  </section>
+
+  <!-- FILTROS -->
+  <div class="filter-bar">
+    <button class="filter-btn active">Todas</button>
+    <button class="filter-btn">Para o Varejo</button>
+    <button class="filter-btn">Para a Indústria</button>
+    <button class="filter-btn">Internacional</button>
+    <button class="filter-btn">Financeiro</button>
+  </div>
+
+  <!-- GRID -->
+  <div class="solutions-grid">
+
+    <!-- 1 -->
+    <div class="sol-card">
+      <div class="sol-card-header">
+        <div class="sol-icon teal"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+        <div class="sol-card-title-block">
+          <span class="sol-tag varejo">Para o varejo</span>
+          <div class="sol-card-name">Desenvolvimento de Marca Própria para Varejistas</div>
+        </div>
+      </div>
+      <div class="sol-card-body">
+        <p class="sol-desc">Estruturamos o processo completo de desenvolvimento de produtos de marca própria e sourcing de indústrias para varejistas, do briefing ao lançamento.</p>
+        <div class="sol-benefits">
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Acesso a +2.300 indústrias homologadas</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Gestão de projetos e qualidade na plataforma</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Redução de até 60% no time-to-market</span></div>
+        </div>
+      </div>
+      <div class="sol-card-footer">
+        <span class="sol-cta">Saiba mais <i class="ti ti-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="sol-card">
+      <div class="sol-card-header">
+        <div class="sol-icon magenta"><i class="ti ti-factory" aria-hidden="true"></i></div>
+        <div class="sol-card-title-block">
+          <span class="sol-tag industria">Para a indústria</span>
+          <div class="sol-card-name">Desenvolvimento de Marca Própria para Indústrias</div>
+        </div>
+      </div>
+      <div class="sol-card-body">
+        <p class="sol-desc">Conectamos indústrias aos grandes varejistas do Brasil, estruturando o sourcing e o desenvolvimento de produtos de marca própria de ponta a ponta.</p>
+        <div class="sol-benefits">
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Acesso a +300 marcas no ecossistema Amicci</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Cotações, aprovações e gestão centralizadas</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Visibilidade e volume para a sua capacidade produtiva</span></div>
+        </div>
+      </div>
+      <div class="sol-card-footer">
+        <span class="sol-cta">Saiba mais <i class="ti ti-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="sol-card">
+      <div class="sol-card-header">
+        <div class="sol-icon teal"><i class="ti ti-package-import" aria-hidden="true"></i></div>
+        <div class="sol-card-title-block">
+          <span class="sol-tag varejo">Para o varejo</span>
+          <div class="sol-card-name">Importação de Produtos para Varejistas</div>
+        </div>
+      </div>
+      <div class="sol-card-body">
+        <p class="sol-desc">Aceleramos a importação de produtos para varejistas, com curadoria de fornecedores internacionais e gestão operacional do processo logístico e regulatório.</p>
+        <div class="sol-benefits">
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Rede de fornecedores internacionais qualificados</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Gestão de compliance e regulatório</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Competitividade de preço e diferenciação de portfólio</span></div>
+        </div>
+      </div>
+      <div class="sol-card-footer">
+        <span class="sol-cta">Saiba mais <i class="ti ti-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="sol-card">
+      <div class="sol-card-header">
+        <div class="sol-icon dark"><i class="ti ti-package-export" aria-hidden="true"></i></div>
+        <div class="sol-card-title-block">
+          <span class="sol-tag industria">Para a indústria</span>
+          <div class="sol-card-name">Exportação de Produtos Brasileiros para o Exterior</div>
+        </div>
+      </div>
+      <div class="sol-card-body">
+        <p class="sol-desc">Abrimos caminhos para que indústrias brasileiras exportem seus produtos para varejistas fora do Brasil, com acesso a mercados internacionais e suporte completo na jornada.</p>
+        <div class="sol-benefits">
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Conexão com varejistas em mercados estratégicos</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Suporte em adequação regulatória e embalagem</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Expansão de receita além das fronteiras</span></div>
+        </div>
+      </div>
+      <div class="sol-card-footer">
+        <span class="sol-cta">Saiba mais <i class="ti ti-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="sol-card featured">
+      <div class="sol-card-header">
+        <div class="sol-icon magenta"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+        <div class="sol-card-title-block">
+          <span class="sol-tag industria">Para a indústria</span>
+          <div class="sol-card-name">Crédito para Indústria — Risco Sacado</div>
+        </div>
+      </div>
+      <div class="sol-card-body">
+        <p class="sol-desc">Solução financeira no modelo risco sacado para indústrias do ecossistema Amicci, com antecipação de recebíveis atrelada às operações de marca própria.</p>
+        <div class="sol-benefits">
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Antecipação de recebíveis sem burocracia</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Condições especiais para parceiros da plataforma</span></div>
+          <div class="sol-benefit"><div class="sol-benefit-dot"></div><span>Fluxo de caixa saudável para escalar produção</span></div>
+        </div>
+      </div>
+      <div class="sol-card-footer" style="background: #fdf7fc;">
+        <span class="sol-cta" style="color: var(--amicci-magenta);">Saiba mais <i class="ti ti-arrow-right"></i></span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BANNER -->
+  <div class="bottom-banner">
+    <div class="bottom-banner-text">
+      <h2>Pronto para ter marcas próprias <span>fortes</span>?</h2>
+      <p>Fale com nossos especialistas e descubra qual solução acelera o seu negócio.</p>
+    </div>
+    <div class="bottom-banner-btn">Agendar uma demo</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="footer-logo-sym">a</div>
+      <span>|</span>
+      <span>Marcas próprias <strong style="color: var(--amicci-turquesa);">fortes</strong> com Amicci</span>
+    </div>
+    <a href="https://www.amicci.com.br" style="color: var(--amicci-turquesa-escuro); text-decoration: none; font-size: 12px;">www.<strong>amicci</strong>.com.br</a>
+  </footer>
+
+</div>
